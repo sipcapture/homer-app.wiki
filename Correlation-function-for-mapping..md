@@ -2,7 +2,7 @@ How to make corelation using LOKI DB.
 
 output_function:
 
-`const returnData = [];
+```const returnData = [];
 for (let dt of data) {
     let arrayRet = {
         id: 0,
@@ -69,4 +69,4 @@ for (let dt of data) {
     }
     returnData.push(arrayRet);
 };
-return returnData`
+return returnData```
