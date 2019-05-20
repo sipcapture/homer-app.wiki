@@ -2,12 +2,76 @@ For example you have SIP CALLS and all SIP messages has been stored in the table
 
 For this protocol HEP: 1 , Profile: Call, you can make an additonal correlation MAPPING:
 
+![Screenshot from 2019-05-20 13-59-14](https://user-images.githubusercontent.com/4513061/58020275-f8c29500-7b07-11e9-9def-ab286d07da4e.png)
+
+Click EDIT and in the MAPPING you can add your custom logic.
+
+I.e. you would like to correlate SIP traffic to your LOG:
+we take **callid** from JSON body of **hep_proto_1_call** and do lookup to HEP: **100** (logs), profile: **default**
+in destination field: **sid**, in the timerange (original) from+=-300, to+=200
+
+the SQL query will look like : select * from hep_proto_100_default where sid = 'CALLID';
+
+```
+[
+  {
+    "source_field": "data_header.callid",
+    "lookup_id": 100,
+    "lookup_profile": "default",
+    "lookup_field": "sid",
+    "lookup_range": [
+      -300,
+      200
+    ]
+  }
+]
+
+```
+here is example how to do correlation to another protocol: RTCP JSON, HEP: 5, desination SID can be any header from your JSON body.
 
 
 ```{
-source_field: 'data_header.callid', // This is SOURCE field from first table. I.e. SIP-CALL = hep_proto_1_call
-lookup_id: 5, // this is DESTINATION lookup table i.e. hep_proto_5
-lookup_profile: 'default', // this is profile -> hep_proto_5_default
-lookup_field: 'data_header.x-cid', // THIS IS LOOKUP DESTINATION field 
-lookup_range: [-300, 200], // THIS IS LOOKUP RANGE from+=-300 , to+=200
-},```
+[  
+  {
+    "source_field": "data_header.callid",
+    "lookup_id": 5,
+    "lookup_profile": "default",
+    "lookup_field": "sid",
+    "lookup_range": [
+      -300,
+      200
+    ]
+  }
+]
+```
+
+![Screenshot from 2019-05-20 14-03-36](https://user-images.githubusercontent.com/4513061/58020321-1b54ae00-7b08-11e9-9b13-b65e7d71437e.png)
+
+and of coruse you can combine the mappings:
+[
+  {
+    "source_field": "data_header.callid",
+    "lookup_id": 100,
+    "lookup_profile": "default",
+    "lookup_field": "sid",
+    "lookup_range": [
+      -300,
+      200
+    ]
+  },
+  {
+    "source_field": "data_header.callid",
+    "lookup_id": 5,
+    "lookup_profile": "default",
+    "lookup_field": "sid",
+    "lookup_range": [
+      -300,
+      200
+    ]
+  }
+]
+
+
+
+
+
