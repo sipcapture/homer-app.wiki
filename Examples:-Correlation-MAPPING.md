@@ -75,7 +75,7 @@ and of coruse you can combine the mappings:
 
 ### Remote Mapping
 Correlation requests can be emitted to entities through the HEP pub-sub API, and dispatched by type. The following example will emit a data request to any entity providing `cdr` capabilities using the `source_field` specified in the mapping configuration:
-```json
+```
     {
       source_field: 'data_header.callid',
       lookup_id: 0,
