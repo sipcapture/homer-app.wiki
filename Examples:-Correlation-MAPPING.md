@@ -48,6 +48,7 @@ here is example how to do correlation to another protocol: RTCP JSON, HEP: 5, de
 ![Screenshot from 2019-05-20 14-03-36](https://user-images.githubusercontent.com/4513061/58020321-1b54ae00-7b08-11e9-9b13-b65e7d71437e.png)
 
 and of coruse you can combine the mappings:
+```
 [
   {
     "source_field": "data_header.callid",
@@ -70,7 +71,7 @@ and of coruse you can combine the mappings:
     ]
   }
 ]
-
+```
 
 
 
