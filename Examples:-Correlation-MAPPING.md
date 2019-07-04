@@ -72,6 +72,33 @@ and of coruse you can combine the mappings:
   }
 ]
 ```
+**SIP-ISUP correlation.**
+
+input_function will remove leading 0 from number and put array back.
+post_aggregation_field: sid will aggregate the calls with same SID (OPC:DPC:CIC)
+
+```
+  {
+    "source_field": "data_header.from_user",
+    "lookup_id": 54,
+    "lookup_match_field": "data_header.method",
+    "lookup_match_value": [
+      "INVITE"
+    ],
+    "input_function": "data.forEach(function(el) {if(el.charAt(0) === '0') data.push(el.substr(1));});return data",
+    "lookup_match_first": true,
+    "lookup_profile": "default",
+    "lookup_field": "data_header->>calling_number",
+    "post_aggregation_field": "sid",
+    "lookup_range": [
+      -300,
+      200
+    ]
+  },
+
+```
+
+
 
 ### Remote Mapping
 Correlation requests can be emitted to entities through the HEP pub-sub API, and dispatched by type. The following example will emit a data request to any entity providing `cdr` capabilities using the `source_field` specified in the mapping configuration:
