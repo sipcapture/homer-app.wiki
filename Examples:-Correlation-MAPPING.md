@@ -77,6 +77,12 @@ and of coruse you can combine the mappings:
 input_function will remove leading 0 from number and put array back.
 post_aggregation_field: sid will aggregate the calls with same SID (OPC:DPC:CIC)
 
+So SQL query will look like, 
+
+select * from hep_proto_54_defautl where data_header->'calling_number' IN ('0123456', 123456', '123456') and create_date BETWEEN '2019-02-02-XXXX' AND '2019-02-02-YYYYY'
+and second
+select * from hep_proto_54_defautl where sid IN ('SID_FROM_LAST_QUERY' )
+
 ```
   {
     "source_field": "data_header.from_user",
