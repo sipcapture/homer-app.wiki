@@ -1,14 +1,14 @@
-For example you have SIP CALLS and all SIP messages has been stored in the table **hep_proto_1_call**
+Let's say you have SIP CALLS, and all SIP messages have been stored in the table **hep_proto_1_call**
 
-For this protocol HEP: 1 , Profile: Call, you can make an additonal correlation MAPPING:
+For this protocol `HEP ID: 1`, `Profile: Call`, you can make an additional correlation MAPPING:
 
 ![Screenshot from 2019-05-20 13-59-14](https://user-images.githubusercontent.com/4513061/58020275-f8c29500-7b07-11e9-9def-ab286d07da4e.png)
 
-Click EDIT and in the MAPPING you can add your custom logic.
+Click to EDIT (the blue wrench in the above picture) and in the MAPPING, add your custom logic.
 
-I.e. you would like to correlate SIP traffic to your LOG:
-we take **callid** from JSON body of **hep_proto_1_call** and do lookup to HEP: **100** (logs), profile: **default**
-in destination field: **sid**, in the timerange (original) from+=-300, to+=200
+E.g. you want to correlate SIP traffic to your LOGs which are stored in **hep_proto_100_logs**:
+we take **callid** from JSON body of **hep_proto_1_call** and do the lookup to HEP: **100** (logs), profile: **default**
+in destination field: **sid**, in the time-range (original) from+=-300, to+=200
 
 the SQL query will look like : select * from hep_proto_100_default where sid = 'CALLID';
 
@@ -27,7 +27,8 @@ the SQL query will look like : select * from hep_proto_100_default where sid = '
 ]
 
 ```
-here is an example of how to do correlation to another protocol: RTCP JSON, HEP: 5, desination SID can be any header from your JSON body.
+
+Here is an example of how to do correlation to another protocol: RTCP JSON, HEP: 5, destination SID can be any header from your JSON body.
 
 
 ```javascript
@@ -75,10 +76,10 @@ and of course you can combine the mappings:
 ```
 **SIP-ISUP correlation.**
 
-input_function will remove leading 0 from number and put array back.
-post_aggregation_field: sid will aggregate the calls with same SID (OPC:DPC:CIC)
+input_function will remove any leading `0` from the number and put array back.
+`post_aggregation_field: sid` will aggregate the calls with same `SID` (OPC:DPC:CIC)
 
-So SQL query will look like:
+So the resulting SQL query will look like:
 ```sql
 select * from hep_proto_54_default where data_header->'calling_number' IN ('0123456', 123456', '123456') and create_date BETWEEN '2019-02-02-XXXX' AND '2019-02-02-YYYYY'
 ```
@@ -107,7 +108,6 @@ select * from hep_proto_54_default where sid IN ('SID_FROM_LAST_QUERY' )
   },
 
 ```
-
 
 
 ### Remote Mapping
