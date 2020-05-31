@@ -79,19 +79,19 @@ and of course you can combine the mappings:
 ```
 ## SIP-ISUP correlation.
 
-`input_function` will remove any leading `0` from the number and put array back.
+In the below example, `input_function` will remove any leading `0` from the number and add it to the array.
 `post_aggregation_field: sid` will aggregate the calls with the same `SID` (OPC:DPC:CIC)
 
-So the resulting SQL query might look like:
+So that the resulting SQL query might look like:
 ```sql
-select * from hep_proto_54_default where data_header->'calling_number' IN ('0123456', 123456', '123456') and create_date BETWEEN '2019-02-02-XXXX' AND '2019-02-02-YYYYY'
+select * from hep_proto_54_default where data_header->'calling_number' IN ('0123456', '123456', '123456') and create_date BETWEEN '2019-02-02-XXXX' AND '2019-02-02-YYYYY'
 ```
-and second
+and that the second SQL query might look like
 ```sql
 select * from hep_proto_54_default where sid IN ('SID_FROM_LAST_QUERY' )
 ```
 
-This is achieved with the following correlation mapping:
+The following correlation mapping is necessary:
 
 ```javascript
   {
