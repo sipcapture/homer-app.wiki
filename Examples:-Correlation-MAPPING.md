@@ -7,10 +7,10 @@ For this protocol `HEP ID: 1`, `Profile: Call`, you can make an additional corre
 Click to EDIT (the blue wrench in the above picture) and in the MAPPING, add your custom logic.
 
 E.g. you want to correlate SIP traffic to your LOGs which are stored in **hep_proto_100_logs**:
-we take **callid** from JSON body of **hep_proto_1_call** and do the lookup to HEP: **100** (logs), profile: **default**
-in destination field: **sid**, in the time-range (original) from+=-300, to+=200
+we take **callid** from JSON body of **hep_proto_1_call** (below: `"source_field": "data_header.callid",`) and do the lookup to HEP: **100** (logs), profile: **default**
+in destination field: **sid**, in the time-range (original) from+=-300, to+=200.
 
-the SQL query will look like : select * from hep_proto_100_default where sid = 'CALLID';
+The SQL query will look like : select * from hep_proto_100_default where sid = 'CALLID';
 
 ```javascript
 [
@@ -25,14 +25,12 @@ the SQL query will look like : select * from hep_proto_100_default where sid = '
     ]
   }
 ]
-
 ```
 
 Here is an example of how to do correlation to another protocol: RTCP JSON, HEP: 5, destination SID can be any header from your JSON body.
 
 
 ```javascript
-{
 [  
   {
     "source_field": "data_header.callid",
@@ -74,12 +72,12 @@ and of course you can combine the mappings:
   }
 ]
 ```
-**SIP-ISUP correlation.**
+## SIP-ISUP correlation.
 
-input_function will remove any leading `0` from the number and put array back.
-`post_aggregation_field: sid` will aggregate the calls with same `SID` (OPC:DPC:CIC)
+`input_function` will remove any leading `0` from the number and put array back.
+`post_aggregation_field: sid` will aggregate the calls with the same `SID` (OPC:DPC:CIC)
 
-So the resulting SQL query will look like:
+So the resulting SQL query might look like:
 ```sql
 select * from hep_proto_54_default where data_header->'calling_number' IN ('0123456', 123456', '123456') and create_date BETWEEN '2019-02-02-XXXX' AND '2019-02-02-YYYYY'
 ```
@@ -87,6 +85,8 @@ and second
 ```sql
 select * from hep_proto_54_default where sid IN ('SID_FROM_LAST_QUERY' )
 ```
+
+This is achieved with the following correlation mapping:
 
 ```javascript
   {
