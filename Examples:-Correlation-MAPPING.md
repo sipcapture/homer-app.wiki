@@ -1,4 +1,4 @@
-Let's say you have SIP CALLS, and all SIP messages have been stored in the table **hep_proto_1_call**
+Let's say you have SIP CALLS, and all SIP messages have been stored in the table **hep_proto_1_call**, and your LOGs are stored in **hep_proto_100_logs**
 
 For protocol `HEP ID: 1`, `Profile: Call`, you can make an additional correlation MAPPING. 
 Click to EDIT (the blue wrench in the following picture):
@@ -7,8 +7,8 @@ Click to EDIT (the blue wrench in the following picture):
 
 And in the MAPPING, add your custom logic.
 
-You want to correlate SIP traffic to your LOGs which are stored in **hep_proto_100_logs**:
-we extract **callid** from JSON body of **hep_proto_1_call** (below: `"source_field": "data_header.callid",`) and do the lookup to HEP: **100** (logs), profile: **default**
+In this case, to correlate SIP CALLs traffic to your LOGs which are stored in **hep_proto_100_logs**:
+we extract **callid** from the JSON body of **hep_proto_1_call** (below: `"source_field": "data_header.callid",`) and do the lookup to HEP: **100** (logs), profile: **default**
 in destination field: **sid**, in the time-range (original) from+=-300, to+=200.
 
 ```javascript
