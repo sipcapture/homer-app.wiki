@@ -1,19 +1,15 @@
 Let's say you have SIP CALLS, and all SIP messages have been stored in the table **hep_proto_1_call**
 
-For this protocol `HEP ID: 1`, `Profile: Call`, you can make an additional correlation MAPPING:
+For protocol `HEP ID: 1`, `Profile: Call`, you can make an additional correlation MAPPING. 
+Click to EDIT (the blue wrench in the following picture):
 
 ![Screenshot from 2019-05-20 13-59-14](https://user-images.githubusercontent.com/4513061/58020275-f8c29500-7b07-11e9-9def-ab286d07da4e.png)
 
-Click to EDIT (the blue wrench in the above picture) and in the MAPPING, add your custom logic.
+And in the MAPPING, add your custom logic.
 
-E.g. you want to correlate SIP traffic to your LOGs which are stored in **hep_proto_100_logs**:
-we take **callid** from JSON body of **hep_proto_1_call** (below: `"source_field": "data_header.callid",`) and do the lookup to HEP: **100** (logs), profile: **default**
+You want to correlate SIP traffic to your LOGs which are stored in **hep_proto_100_logs**:
+we extract **callid** from JSON body of **hep_proto_1_call** (below: `"source_field": "data_header.callid",`) and do the lookup to HEP: **100** (logs), profile: **default**
 in destination field: **sid**, in the time-range (original) from+=-300, to+=200.
-
-The SQL query will look like : 
-```sql
-select * from hep_proto_100_default where sid = 'CALLID';
-```
 
 ```javascript
 [
@@ -30,8 +26,14 @@ select * from hep_proto_100_default where sid = 'CALLID';
 ]
 ```
 
-Here is an example of how to do correlation to another protocol: RTCP JSON, HEP: 5, destination SID can be any header from your JSON body.
+The SQL query will look like : 
+```sql
+select * from hep_proto_100_default where sid = 'CALLID';
+```
 
+## RTCP JSON correlation
+
+Here is an example of how to do correlation to another protocol: RTCP JSON, HEP: 5 (below: `"lookup_id": 5,`), destination SID (below: `"lookup_field": "sid",`) can be any header from your JSON body. Here we choose `callid` i.e. `  "source_field": "data_header.callid",`:
 
 ```javascript
 [  
