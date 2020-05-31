@@ -1,8 +1,9 @@
-How to make corelation using LOKI DB.
+# How to make correlation using LOKI DB
 
-output_function:
+`output_function`:
 
-```const returnData = [];
+```javascript
+const returnData = [];
 for (let dt of data) {
     let arrayRet = {
         id: 0,
@@ -69,4 +70,5 @@ for (let dt of data) {
     }
     returnData.push(arrayRet);
 };
-return returnData```
+return returnData
+```
