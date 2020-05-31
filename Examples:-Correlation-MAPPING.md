@@ -48,7 +48,7 @@ here is an example of how to do correlation to another protocol: RTCP JSON, HEP:
 
 ![Screenshot from 2019-05-20 14-03-36](https://user-images.githubusercontent.com/4513061/58020321-1b54ae00-7b08-11e9-9b13-b65e7d71437e.png)
 
-and of coruse you can combine the mappings:
+and of course you can combine the mappings:
 ```javascript
 [
   {
