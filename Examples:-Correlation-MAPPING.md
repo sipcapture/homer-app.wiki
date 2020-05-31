@@ -10,7 +10,10 @@ E.g. you want to correlate SIP traffic to your LOGs which are stored in **hep_pr
 we take **callid** from JSON body of **hep_proto_1_call** (below: `"source_field": "data_header.callid",`) and do the lookup to HEP: **100** (logs), profile: **default**
 in destination field: **sid**, in the time-range (original) from+=-300, to+=200.
 
-The SQL query will look like : select * from hep_proto_100_default where sid = 'CALLID';
+The SQL query will look like : 
+```sql
+select * from hep_proto_100_default where sid = 'CALLID';
+```
 
 ```javascript
 [
