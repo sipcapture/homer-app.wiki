@@ -128,12 +128,12 @@ Now in the Settings -> mapping -> `SIP-1-call` profile, look in the upper `Corre
     }
 ]
 ```
+Note: ensure you don't have extra commas at line endings after `lookup_range`, or lack commas after each field line, otherwise the script doesn't run properly
+
 In the following image, you see the two resulting Call-ID shown at the bottom, when we click on one of the Call-ID/Correlation-ID in the search results.
 
 ![Screenshot 2020-07-24 at 03 12 57](https://user-images.githubusercontent.com/647633/88352889-c344b780-cd5b-11ea-9f09-6e9a63d29391.png)
 
-
-Note: ensure you don't have extra commas at line endings after `lookup_range`, or lack commas after each field line, otherwise the script doesn't run properly
 
 If, like me, you want to also graph the RTCP packets on the call-graph, you can change it to the following:
 ```javascript
