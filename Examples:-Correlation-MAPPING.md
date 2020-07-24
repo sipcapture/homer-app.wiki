@@ -77,6 +77,79 @@ and of course you can combine the mappings:
   }
 ]
 ```
+## Correlation-ID correlation - graphing all calls with the same Correlation-ID ;)
+
+For my SBC, it maps call-leg A, which has call-ID `123@abc`, and it fills correlation-id in the HEP packet with `123`, and call-leg B which has call-ID `123@def`, and it fills correlation-id in the HEP packet with `123`. This means that the correlation-id for all SIP packets belonging to leg A and leg B (i.e. the same call, across the b2bua), are identical.
+
+
+
+
+In the Settings -> mapping -> `SIP-1-call` profile, if you look in the `Fields Mapping` section below you may have a section like so, if you add Correlation ID as a search field in your SIP Calls panel (Usually called "Home"):
+```javascript
+...
+    {
+        "id": "protocol_header.correlation_id",
+        "name": "Correlation ID",
+        "type": "string",
+        "index": "none",
+        "form_type": "input",
+        "position": 3,
+        "skip": false,
+        "hide": true,
+        "sid_type": true
+    },
+...
+```
+
+This defines the Correlation ID column as a field to search for. If you want it there, go to your Call Search Settings, and set (click and drag) 'Correlation ID' field to active, then save. Then click the cog-wheel icon in your results panel (usually bottom left), and set 'Correlation ID' active, save. Now if you search for Correlation ID `123`, you should see only those two call legs A and B for `123` in the results, and the results should show the Correlation ID column.
+
+Now in the Settings -> mapping -> `SIP-1-call` profile, look in the `Correlation Mapping` section above, add the following:
+
+```javascript
+[
+    {
+        "comment": "/*this graphs all calls with the same correlationID */",
+        "source_field": "protocol_header.correlation_id",
+        "lookup_id": 1,
+        "lookup_profile": "call",
+        "lookup_field": "protocol_header->>'correlation_id'",
+        "lookup_range": [
+            -300,
+            200
+        ]
+    }
+]
+```
+Note: ensure you don't have extra commas at line endings after `lookup_range`, or lack commas after each field line, otherwise the script doesn't run properly
+
+If, like me, you want to also graph the RTCP packets on the call-graph, you can change it to the following:
+```javascript
+[
+    {
+        "comment": "/*this graphs RTCP for the respective callID*/",
+        "source_field": "data_header.callid",
+        "lookup_id": 5,
+        "lookup_profile": "default",
+        "lookup_field": "sid",
+        "lookup_range": [
+            -300,
+            200
+        ]
+    },
+    {
+        "comment": "/*this graphs all calls with the same correlationID */",
+        "source_field": "protocol_header.correlation_id",
+        "lookup_id": 1,
+        "lookup_profile": "call",
+        "lookup_field": "protocol_header->>'correlation_id'",
+        "lookup_range": [
+            -300,
+            200
+        ]
+    }
+]
+```
+
 ## SIP-ISUP correlation.
 
 In the below example, `input_function` will remove any leading `0` from the number and add it to the array.
