@@ -132,7 +132,7 @@ Note: ensure you don't have extra commas at line endings after `lookup_range`, o
 
 In the following image, you see the two resulting Call-ID shown at the bottom, when we click on one of the Call-ID/Correlation-ID in the search results.
 
-![Screenshot 2020-07-24 at 03 12 57](https://user-images.githubusercontent.com/647633/88352889-c344b780-cd5b-11ea-9f09-6e9a63d29391.png)
+![Screenshot 2020-07-24 at 03 17 31](https://user-images.githubusercontent.com/647633/88353401-98f3f980-cd5d-11ea-811e-30e22cf6af5b.png)
 
 
 If, like me, you want to also graph the RTCP packets on the call-graph, you can change it to the following:
