@@ -165,7 +165,7 @@ If, like me, you want to also graph the RTCP packets on the call-graph, you can 
 
 And your call graph should also show RTCP.
 
-![Screenshot 2020-07-24 at 03 17 31](https://user-images.githubusercontent.com/647633/88353041-57168380-cd5c-11ea-9b5a-67f4658c7780.png)
+![Screenshot 2020-07-24 at 03 17 31](https://user-images.githubusercontent.com/647633/88353401-98f3f980-cd5d-11ea-811e-30e22cf6af5b.png)
 
 
 
