@@ -83,7 +83,7 @@ and of course you can combine the mappings:
 
 For my SBC, it maps call-leg A, which has call-ID `123@abc`, and it fills correlation-id in the HEP packet with `123`, and call-leg B which has call-ID `123@def`, and it fills correlation-id in the HEP packet with `123`. This means that the correlation-id for all SIP packets belonging to leg A and leg B (i.e. the same call, across the b2bua), are identical.
 
-In the Settings -> mapping -> `SIP-1-call` profile, if you look in the `Fields Mapping` section below you may have a section like so, if you add Correlation ID as a search field in your SIP Calls panel (Usually called "Home"):
+In the Settings -> mapping -> `SIP-1-call` profile, if you look in the lower `Fields Mapping` section below the `Correlation mapping` section, you may have a section like so, if you add Correlation ID as a search field in your SIP Calls panel (Usually called "Home"):
 ```javascript
 ...
     {
@@ -111,7 +111,7 @@ Then click the cog-wheel icon in your results panel (usually bottom left), and s
 
 
 
-Now in the Settings -> mapping -> `SIP-1-call` profile, look in the `Correlation Mapping` section above, add the following:
+Now in the Settings -> mapping -> `SIP-1-call` profile, look in the upper `Correlation Mapping` section, add the following:
 
 ```javascript
 [
