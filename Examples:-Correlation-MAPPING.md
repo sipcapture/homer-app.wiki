@@ -5,6 +5,8 @@ Click to EDIT (the blue wrench in the following picture):
 
 ![Screenshot from 2019-05-20 13-59-14](https://user-images.githubusercontent.com/4513061/58020275-f8c29500-7b07-11e9-9def-ab286d07da4e.png)
 
+
+
 And in the MAPPING, add your custom logic.
 
 In this case, to correlate SIP CALLs traffic to your LOGs which are stored in **hep_proto_100_logs**:
@@ -81,9 +83,6 @@ and of course you can combine the mappings:
 
 For my SBC, it maps call-leg A, which has call-ID `123@abc`, and it fills correlation-id in the HEP packet with `123`, and call-leg B which has call-ID `123@def`, and it fills correlation-id in the HEP packet with `123`. This means that the correlation-id for all SIP packets belonging to leg A and leg B (i.e. the same call, across the b2bua), are identical.
 
-
-
-
 In the Settings -> mapping -> `SIP-1-call` profile, if you look in the `Fields Mapping` section below you may have a section like so, if you add Correlation ID as a search field in your SIP Calls panel (Usually called "Home"):
 ```javascript
 ...
@@ -101,7 +100,16 @@ In the Settings -> mapping -> `SIP-1-call` profile, if you look in the `Fields M
 ...
 ```
 
-This defines the Correlation ID column as a field to search for. If you want it there, go to your Call Search Settings, and set (click and drag) 'Correlation ID' field to active, then save. Then click the cog-wheel icon in your results panel (usually bottom left), and set 'Correlation ID' active, save. Now if you search for Correlation ID `123`, you should see only those two call legs A and B for `123` in the results, and the results should show the Correlation ID column.
+This defines the Correlation ID column as a field to search for. If you want it there, go to your Call Search Settings, and set (click and drag) 'Correlation ID' field to active, then save. 
+
+![Screenshot 2020-07-24 at 02 58 18](https://user-images.githubusercontent.com/647633/88352611-a22f9700-cd5a-11ea-81bb-bf7d62f3e497.png)
+
+Then click the cog-wheel icon in your results panel (usually bottom left), and set 'Correlation ID' active, save. Now if you search for Correlation ID `123`, you should see only those two call legs A and B for `123` in the results, and the results should show the Correlation ID column.
+
+![Screenshot 2020-07-24 at 03 08 55](https://user-images.githubusercontent.com/647633/88352771-41ed2500-cd5b-11ea-8403-005dbae5c8e6.png)
+
+
+
 
 Now in the Settings -> mapping -> `SIP-1-call` profile, look in the `Correlation Mapping` section above, add the following:
 
@@ -120,6 +128,11 @@ Now in the Settings -> mapping -> `SIP-1-call` profile, look in the `Correlation
     }
 ]
 ```
+In the following image, you see the two resulting Call-ID shown at the bottom, when we click on one of the Call-ID/Correlation-ID in the search results.
+
+![Screenshot 2020-07-24 at 03 12 57](https://user-images.githubusercontent.com/647633/88352889-c344b780-cd5b-11ea-9f09-6e9a63d29391.png)
+
+
 Note: ensure you don't have extra commas at line endings after `lookup_range`, or lack commas after each field line, otherwise the script doesn't run properly
 
 If, like me, you want to also graph the RTCP packets on the call-graph, you can change it to the following:
@@ -149,6 +162,12 @@ If, like me, you want to also graph the RTCP packets on the call-graph, you can 
     }
 ]
 ```
+
+And your call graph should also show RTCP.
+
+![Screenshot 2020-07-24 at 03 17 31](https://user-images.githubusercontent.com/647633/88353041-57168380-cd5c-11ea-9b5a-67f4658c7780.png)
+
+
 
 ## SIP-ISUP correlation.
 
