@@ -110,7 +110,7 @@ Then click the cog-wheel icon in your results panel (usually bottom left), and s
 
 
 
-Now in the Settings -> mapping -> `SIP-1-call` profile, look in the upper `Correlation Mapping` section, add the following:
+Now in the Settings -> mapping -> `SIP-1-call` profile, look in the upper `Correlation Mapping` section, add the following (i.e. replace existing content):
 
 ```javascript
 [
