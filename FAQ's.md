@@ -7,11 +7,10 @@
 
 ##  2) how do I upgrade the UI changes alone without affecting the homer-app core functionalities?
 
-   Homer-App UI is driven by the dist folder in the source code. to upgrade the UI part we can take the release version that we want and replace the dist folder with homer-ui-<version>.tar.gz dist folder and files
+       Homer-App UI is driven by the dist folder in the source code. to upgrade the UI part we can take the release version that we want and replace the dist folder with homer-ui-<version>.tar.gz dist folder and files
 
 
 ## 3) How data retention policy is taken care of within Homer setup  - PostgreSQL Data?# 
-
 
       Currently, this is controlled from Heplify-server **DBDropDays = 14**. We maintain 2 weeks of data. The rest of the data will be purged automatically.
       ### File: heplify-server.toml
