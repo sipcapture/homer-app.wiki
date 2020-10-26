@@ -25,7 +25,7 @@
 
      ### File: heplify-server.toml
 
-## 4) How data is stored with PostgreSQL integration? How do view the data for Call and Registration SIP traces?
+## 5) How data is stored with PostgreSQL integration? How do view the data for Call and Registration SIP traces?
 
       Homer stores the SIP traces with respect to **`Call`** and **`Registration`** data in a seperate tables which can be partitioned by hourly or daily(upto our convenient). So in order to view the data in the dashboard we need to select respective HEP Proto.
      **For Example:**
