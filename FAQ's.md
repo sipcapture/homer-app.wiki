@@ -1,10 +1,9 @@
 
 ##  1) What are the credentials for Homer dashboard login?
 
-```
       Username: admin
      Password: sipcapture
-```
+
 
 ##  2) how do I upgrade the UI changes alone without affecting the homer-app core functionalities?
 
