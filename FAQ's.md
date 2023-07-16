@@ -31,4 +31,32 @@
      **For Example:**
              i. To view the Call SIP traces we need to select the Proto as **SIP - call**.
              ii.To view the Registration SIP traces we need to select the Proto as **SIP - registration**.
+
+#### 6) Can you change the date format on the Widget Result tab?
+
+Yes, click Settings -> Advanced -> Add, create a Category called 'system' and Param 'dateTimeFormat' with this structure for JSON object:
+
+```
+{
+    "format": "YYYY/MM/DD HH:mm:ss",
+    "custom": {
+        "dateTimeResults": "YYYY/MM/DD HH:mm:ss",
+        "dateTimeTransaction": "YYYY/MM/DD HH:mm:ss",
+        "dateTimePreferences": "YYYY/MM/DD HH:mm:ss",
+        "dateTimeTransactionSubTypes": {
+            "flow": "YYYY/MM/DD HH:mm:ss",
+            "recordings": "YYYY/MM/DD HH:mm:ss",
+            "messages": {
+                "date": "YYYY/MM/DD",
+                "time": "HH:mm:ss"
+            },
+            "media_reports": "YYYY/MM/DD HH:mm:ss",
+            "message_content": "YYYY/MM/DD HH:mm:ss"
+        }
+    }
+}
+```
+
+Every field in custom is optional. Change the fields that you're interested in, for the Widget Result tab, change property 'dateTimeResults'. Tokens used for formatting: https://momentjs.com/docs/#/parsing/string-format/
+
                 
